@@ -64,7 +64,10 @@ export default function Home() {
           <div className="simple-card" style={{ textAlign: 'center', border: '1px solid #ef4444' }}>
             <h1 style={{ color: '#ef4444', marginBottom: '16px' }}>🚫 Truy cập bị từ chối</h1>
             <p>Tài khoản student không có quyền vào trang này.</p>
-            <button onClick={() => signOut()} className="simple-btn btn-red" style={{ marginTop: '20px', width: '100%' }}>Đăng xuất</button>
+            <button onClick={() => signOut({ callbackUrl: '/login' })} className="simple-btn btn-red" style={{ marginTop: '20px', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+              <span>🚪</span>
+              <span>Đăng xuất</span>
+            </button>
           </div>
         </div>
       </div>
@@ -116,10 +119,16 @@ export default function Home() {
         {/* Nút bấm */}
         <div className="btn-group">
           <button onClick={fetchClassList} className="simple-btn btn-blue" disabled={loading}>
-            {loading ? "Đang tải..." : "📔 Lấy danh sách lớp"}
+            {loading ? "Đang tải..." : (
+              <>
+                <span className="btn-icon">📔</span>
+                <span>Lấy danh sách lớp</span>
+              </>
+            )}
           </button>
-          <button onClick={() => signOut()} className="simple-btn btn-red">
-            🚪 Đăng Xuất
+          <button onClick={() => signOut({ callbackUrl: '/login' })} className="simple-btn btn-red">
+            <span className="btn-icon">🚪</span>
+            <span>Đăng Xuất</span>
           </button>
         </div>
 

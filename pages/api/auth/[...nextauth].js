@@ -90,7 +90,9 @@ export const authOptions = {
   pages: {
     signIn: "/login",
   },
-  secret: process.env.NEXTAUTH_SECRET || "any-secret-for-demo",
+  secret: process.env.NEXTAUTH_SECRET,
+  // Add debug logging for Codespaces troubleshooting
+  debug: process.env.NODE_ENV === 'development',
 };
 
 export default NextAuth(authOptions);

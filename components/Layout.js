@@ -20,7 +20,7 @@ export default function Layout({ children, user }) {
         </nav>
 
         <div className="sidebar-footer">
-          <button onClick={() => signOut()} className="logout-button">
+          <button onClick={() => signOut({ callbackUrl: '/login' })} className="logout-button">
             <LogOut size={18} />
             <span>Đăng xuất</span>
           </button>

@@ -102,6 +102,10 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(59, 130, 
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
 }
 
 .submit-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
@@ -109,7 +113,25 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(59, 130, 
 .login-footer { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--border); }
 .footer-title { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; text-align: center; margin-bottom: 12px; }
 .account-chips { display: flex; justify-content: center; gap: 12px; }
-.chip { padding: 6px 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); border-radius: 99px; font-size: 0.8125rem; color: var(--text-muted); cursor: pointer; }
+.chip { 
+  padding: 6px 12px; 
+  background: rgba(255, 255, 255, 0.05); 
+  border: 1px solid var(--border); 
+  border-radius: 99px; 
+  font-size: 0.8125rem; 
+  color: var(--text-muted); 
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.chip:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-color: var(--primary);
+}
 
 /* --- SIMPLE DASHBOARD STYLES (LIGHT MODE) --- */
 .dashboard-root {
@@ -148,6 +170,42 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(59, 130, 
 .simple-btn { padding: 12px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; color: white; }
 .btn-blue { background-color: #6366f1; }
 .btn-red { background-color: #ef4444; }
+
+.simple-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+/* Sidebar Logout Button */
+.logout-button {
+  width: 100%;
+  padding: 12px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 12px;
+  color: #ef4444;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.logout-button:hover {
+  background: #ef4444;
+  color: white;
+}
 
 .result-card { background: #ecfdf5; border: 1px solid #10b981; border-radius: 12px; padding: 20px; }
 .json-block { background: white; border-radius: 8px; padding: 16px; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; border: 1px solid #d1fae5; white-space: pre-wrap; }
