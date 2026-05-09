@@ -90,9 +90,19 @@ export const authOptions = {
   pages: {
     signIn: "/login",
   },
-  secret: process.env.NEXTAUTH_SECRET,
-  // Add debug logging for Codespaces troubleshooting
+  secret: process.env.NEXTAUTH_SECRET || "nhom8-secret-fallback-123",
   debug: process.env.NODE_ENV === 'development',
 };
 
-export default NextAuth(authOptions);
+export default async function auth(req, res) {
+  // Logic to detect the public URL in Codespaces/Proxied environments
+  if (process.env.NODE_ENV === "development" && !process.env.NEXTAUTH_URL) {
+    const protocol = req.headers["x-forwarded-proto"] || "http";
+    const host = req.headers["x-forwarded-host"] || req.headers.host;
+    if (host) {
+      process.env.NEXTAUTH_URL = `${protocol}://${host}`;
+      console.log(`📡 Dynamic NEXTAUTH_URL set to: ${process.env.NEXTAUTH_URL}`);
+    }
+  }
+  return await NextAuth(req, res, authOptions);
+}
